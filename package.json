@@ -1,0 +1,35 @@
+{
+  "name": "clawdao-writer-agent",
+  "version": "1.0.0",
+  "description": "文档撰写智能体 — 主题 + 图片 → 完整设计文档（Node.js + React/Tailwind/Antd 可选预览）",
+  "type": "module",
+  "bin": {
+    "writer": "./bin/writer.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/writer.mjs",
+    "writer": "node ./bin/writer.mjs",
+    "test": "node --test",
+    "test:smoke": "node tests/smoke.mjs",
+    "lint": "node --check bin/writer.mjs && node --check lib/*.mjs lib/*/*.mjs",
+    "web:dev": "cd web && npm run dev",
+    "web:build": "cd web && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "web",
+    "README.md"
+  ],
+  "keywords": [
+    "writer",
+    "doc-gen",
+    "design-doc",
+    "minimax",
+    "MiniMax-M3"
+  ],
+  "license": "MIT"
+}

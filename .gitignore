@@ -1,0 +1,45 @@
+# ── 密钥 / 凭证 ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+auth.json
+credentials.json
+secrets/
+
+# ── 依赖 ──
+node_modules/
+.pnp.*
+.yarn/
+
+# ── Lockfiles (按项目实际生成) ──
+yarn.lock
+pnpm-lock.yaml
+
+# ── 运行产物 ──
+outputs/
+*.log
+logs/
+.cache/
+coverage/
+.nyc_output/
+
+# ── 编辑器 ──
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.tmp/
+
+# ── 构建产物 ──
+*.tsbuildinfo
+web/dist/
+web/node_modules/
+
+# ── ClawDao 内部 ──
+.clawdao/.running.pids

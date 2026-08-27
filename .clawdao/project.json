@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": "文档撰写智能体",
+  "description": "这是一个文档撰写智能体项目，旨在辅助用户完成各类文档的撰写工作，包括但不限于内容生成、结构组织和语言润色等任务。",
+  "tags": [
+    "文档撰写",
+    "智能体",
+    "写作辅助"
+  ],
+  "version": "1.0.0",
+  "kind": "app",
+  "ports": {
+    "web": 5173
+  },
+  "protocol": {
+    "lifecycle": {
+      "start": ["node", "./bin/writer.mjs", "serve", "--port", "5173"],
+      "healthEndpoint": "/"
+    }
+  },
+  "sourceManifests": [],
+  "generatedAt": "2026-08-25T09:56:17.379Z",
+  "generatorVersion": "1.0.30-pi"
+}
