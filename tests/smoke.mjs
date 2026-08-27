@@ -252,6 +252,30 @@ try {
   else fail('Writer 空 topic', '未抛错');
 } catch (e) { fail('Writer', e); }
 
+// ★ 回归测试：Writer.run() 用的 fs 必须从 node:fs 导入（之前缺失导致 'fs is not defined'）
+try {
+  const { Writer } = await import('../lib/writer/index.mjs');
+  const fakeLLM = {
+    complete: async () => ({ text: 'OK' }),
+    completeWithThinking: async (opts) => {
+      const sys = (opts && opts.system) || '';
+      if (sys.includes('大纲')) {
+        return { text: '[{\"id\":\"ch-1\",\"title\":\"占位\",\"summary\":\"\",\"targetWords\":50,\"imageSlots\":[]}]' };
+      }
+      return { text: '## 占位章节\n\n内容。' };
+    },
+  };
+  const tmpOut = path.join(os.tmpdir(), 'writer-fs-test-' + Date.now());
+  const w = new Writer({ topic: 'fs-test', imagesDir: '/nonexistent', llm: fakeLLM, outputDir: tmpOut });
+  const doc = await w.run();
+  if (doc.projectName && fs.existsSync(tmpOut + '/document.md') && fs.existsSync(tmpOut + '/document.html')) {
+    ok('Writer.run() 正常执行（fs 导入修复）');
+  } else {
+    fail('Writer.run 失败', 'projectName=' + doc.projectName + ' md=' + fs.existsSync(tmpOut + '/document.md'));
+  }
+  fs.rmSync(tmpOut, { recursive: true, force: true });
+} catch (e) { fail('Writer.run fs 回归', e); }
+
 try {
   const { Writer } = await import('../lib/writer/index.mjs');
   const { slugifyProjectName, resolveOutputDir, resolveSpaceDir } = await import('../lib/writer/slug.mjs');
